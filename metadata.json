@@ -1,0 +1,6 @@
+{
+  "name": "Provio",
+  "description": "Provio home service booking platform for electrical, plumbing, and appliance repair with 30-minute flash guarantee, real-time booking, and user profiles.",
+  "requestFramePermissions": ["geolocation"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

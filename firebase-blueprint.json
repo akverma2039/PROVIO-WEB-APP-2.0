@@ -1,0 +1,46 @@
+{
+  "schemaVersion": "1.0",
+  "collections": [
+    {
+      "name": "bookings",
+      "description": "Customer home service bookings",
+      "fields": [
+        { "name": "serviceCategory", "type": "string", "required": true },
+        { "name": "serviceTitle", "type": "string", "required": true },
+        { "name": "issueDescription", "type": "string", "required": false },
+        { "name": "address", "type": "string", "required": true },
+        { "name": "isFlash30Min", "type": "boolean", "required": false },
+        { "name": "scheduledTime", "type": "string", "required": false },
+        { "name": "basePrice", "type": "number", "required": true },
+        { "name": "status", "type": "string", "required": true },
+        { "name": "priceBreakdown", "type": "map", "required": false },
+        { "name": "technician", "type": "map", "required": false },
+        { "name": "userId", "type": "string", "required": false },
+        { "name": "createdAt", "type": "string", "required": true }
+      ]
+    },
+    {
+      "name": "user_profiles",
+      "description": "User profile information and saved addresses",
+      "fields": [
+        { "name": "phone", "type": "string", "required": true },
+        { "name": "name", "type": "string", "required": true },
+        { "name": "addresses", "type": "array", "required": false },
+        { "name": "paymentMethods", "type": "array", "required": false }
+      ]
+    },
+    {
+      "name": "technicians",
+      "description": "Service technicians, online availability status and ratings",
+      "fields": [
+        { "name": "id", "type": "string", "required": true },
+        { "name": "name", "type": "string", "required": true },
+        { "name": "title", "type": "string", "required": true },
+        { "name": "category", "type": "string", "required": true },
+        { "name": "status", "type": "string", "required": true },
+        { "name": "rating", "type": "number", "required": true },
+        { "name": "reviewsCount", "type": "number", "required": true }
+      ]
+    }
+  ]
+}
