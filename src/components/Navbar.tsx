@@ -1,12 +1,15 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { MapPin, Target, User, Menu, X, Clock, LogIn, Loader2, ChevronDown, Compass, Check, Map as MapIcon } from 'lucide-react';
 import { UserProfile, SavedAddress } from '../types';
+import { CityConfig } from '../lib/cities';
 import { GoogleMapsLocationPickerModal } from './GoogleMapsLocationPicker';
 
 interface NavbarProps {
   user: UserProfile | null;
   selectedAddress?: SavedAddress | null;
   isAuthenticated?: boolean;
+  currentCity?: CityConfig;
+  onSelectCity?: (city: CityConfig) => void;
   onSelectAddress: (address: SavedAddress) => void;
   onOpenProfile: (initialTab?: 'bookings' | 'addresses' | 'payments') => void;
   onOpenLoginModal: () => void;
@@ -19,6 +22,8 @@ export const Navbar: React.FC<NavbarProps> = ({
   user,
   selectedAddress,
   isAuthenticated = false,
+  currentCity,
+  onSelectCity,
   onSelectAddress,
   onOpenProfile,
   onOpenLoginModal,
@@ -188,7 +193,7 @@ export const Navbar: React.FC<NavbarProps> = ({
     <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-gray-100 shadow-2xs transition-all font-sans">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
 
-        {/* Brand Logo: ALL CAPS PROVIO */}
+        {/* Brand Logo */}
         <div className="flex items-center gap-3 shrink-0">
           <button
             type="button"
@@ -370,17 +375,6 @@ export const Navbar: React.FC<NavbarProps> = ({
             >
               <Clock className="w-3.5 h-3.5 text-orange-400" />
               <span>{activeBookingCount} Active Booking</span>
-            </button>
-          )}
-
-          {/* Pro Partner Portal Link */}
-          {onNavigateToProPartner && (
-            <button
-              onClick={onNavigateToProPartner}
-              className="hidden lg:flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-full bg-slate-100 hover:bg-orange-50 text-slate-800 hover:text-orange-600 font-extrabold text-xs transition-colors cursor-pointer border border-slate-200"
-            >
-              <span className="text-orange-500 font-black">PRO</span>
-              <span>Partner Portal</span>
             </button>
           )}
 

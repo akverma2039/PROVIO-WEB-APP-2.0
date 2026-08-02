@@ -3,10 +3,12 @@ import { Zap, Search, ShieldCheck, Star, Sparkles, Clock, CheckCircle2 } from 'l
 
 interface HeroBannerProps {
   onSearchSubmit: (query: string) => void;
+  cityName?: string;
 }
 
 export const HeroBanner: React.FC<HeroBannerProps> = ({
-  onSearchSubmit
+  onSearchSubmit,
+  cityName = 'Delhi NCR'
 }) => {
   const [searchQuery, setSearchQuery] = useState('');
 
@@ -42,18 +44,17 @@ export const HeroBanner: React.FC<HeroBannerProps> = ({
           <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-orange-200 bg-orange-50/95 backdrop-blur-md shadow-2xs">
             <Zap className="w-4 h-4 text-orange-500 fill-orange-500" />
             <span className="text-[11px] font-black tracking-widest text-orange-600 uppercase font-['Space_Grotesk',sans-serif]">
-              30-MIN ARRIVAL GUARANTEE
+              30-MIN ARRIVAL IN {cityName.toUpperCase()}
             </span>
-            
           </div>
 
           {/* Main Headline requested by user */}
           <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-slate-900 tracking-tight leading-[1.08] font-['Outfit',sans-serif]">
-            Find the <span className="text-orange-500">Right Professional</span> in <span className="text-orange-500">Minutes</span>
+            Find the <span className="text-orange-500">Right Professional</span> in <span className="text-orange-500">{cityName}</span>
           </h1>
 
           <p className="text-sm sm:text-base text-slate-600 font-medium max-w-lg leading-relaxed">
-            Book trusted professionals for home services in minutes. Fast booking, transparent pricing, and reliable doorstep service—all through Provio.
+            Book verified electricians and plumbers in {cityName} in minutes. Fast 30-min doorstep arrival, transparent pricing, and trusted professionals.
           </p>
 
           {/* Search Card Container */}
