@@ -561,29 +561,10 @@ export default function App() {
               onBookService={(service, subTitle) => handleOpenBookingPageForService(service, subTitle)}
             />
 
-            {/* City Specific Coverage & Verification Banner */}
+            {/* City Verification Banner */}
             <section className="bg-slate-50 border-t border-b border-slate-200/80 py-12 px-4 sm:px-6 lg:px-8">
-              <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-8">
+              <div className="max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-8">
                 
-                <div className="bg-white p-6 rounded-2xl shadow-sm border border-slate-200/90">
-                  <div className="w-10 h-10 rounded-xl bg-orange-100 text-orange-600 flex items-center justify-center font-black mb-4">
-                    📍
-                  </div>
-                  <h3 className="text-lg font-black text-slate-900 mb-2">
-                    {activeCity.name} Service Coverage
-                  </h3>
-                  <p className="text-xs text-slate-600 leading-relaxed font-medium mb-3">
-                    Provio active doorstep coverage includes top areas in {activeCity.name}:
-                  </p>
-                  <div className="flex flex-wrap gap-1.5">
-                    {activeCity.serviceAreas.map(area => (
-                      <span key={area} className="text-[10px] font-bold bg-slate-100 text-slate-700 px-2 py-0.5 rounded-md border border-slate-200">
-                        {area}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-
                 <div className="bg-white p-6 rounded-2xl shadow-sm border border-slate-200/90">
                   <div className="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-600 flex items-center justify-center font-black mb-4">
                     ⚡
@@ -620,44 +601,6 @@ export default function App() {
                 </div>
 
               </div>
-
-              {/* City Specific Local Reviews */}
-              <div className="max-w-7xl mx-auto mt-12 pt-8 border-t border-slate-200">
-                <h3 className="text-xl font-black text-slate-900 mb-6 text-center">
-                  Recent Verified Reviews from {activeCity.name} Homeowners
-                </h3>
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                  {activeCity.reviews.map(rev => (
-                    <div key={rev.id} className="bg-white p-5 rounded-2xl border border-slate-200 shadow-2xs">
-                      <div className="flex items-center justify-between mb-2">
-                        <span className="text-xs font-extrabold text-slate-900">{rev.author}</span>
-                        <span className="text-[10px] text-amber-500 font-black">★★★★★ 5.0</span>
-                      </div>
-                      <p className="text-xs text-slate-600 font-medium italic mb-3">"{rev.text}"</p>
-                      <div className="flex items-center justify-between text-[10px] text-slate-400 font-bold">
-                        <span>📍 {rev.location}</span>
-                        <span>{rev.date}</span>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </div>
-
-              {/* City Specific FAQs */}
-              <div className="max-w-4xl mx-auto mt-12 pt-8 border-t border-slate-200">
-                <h3 className="text-xl font-black text-slate-900 mb-6 text-center">
-                  Frequently Asked Questions ({activeCity.name})
-                </h3>
-                <div className="space-y-4">
-                  {activeCity.faqs.map((faq, idx) => (
-                    <div key={idx} className="bg-white p-5 rounded-2xl border border-slate-200">
-                      <h4 className="text-sm font-black text-slate-900 mb-1.5">{faq.question}</h4>
-                      <p className="text-xs text-slate-600 font-medium leading-relaxed">{faq.answer}</p>
-                    </div>
-                  ))}
-                </div>
-              </div>
-
             </section>
           </>
         )}
