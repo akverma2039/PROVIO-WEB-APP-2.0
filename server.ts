@@ -64,8 +64,29 @@ async function startServer() {
           const data = await gResponse.json();
           if (data.status === 'OK' && data.results && data.results.length > 0) {
             const result = data.results[0];
+            const components: any[] = result.address_components || [];
+            
+            const getComp = (types: string[]) => {
+              const comp = components.find(c => types.some(t => c.types.includes(t)));
+              return comp ? comp.long_name : '';
+            };
+
+            const streetNum = getComp(['street_number', 'subpremise', 'premise']);
+            const route = getComp(['route']);
+            const sublocality = getComp(['sublocality_level_2', 'sublocality_level_1', 'neighborhood', 'sublocality']);
+            const city = getComp(['locality', 'administrative_area_level_2']);
+            const state = getComp(['administrative_area_level_1']);
+            const postalCode = getComp(['postal_code']);
+
+            const streetAddress = [streetNum, route].filter(Boolean).join(' ') || sublocality || 'Building/Street';
+
             return res.json({
               formattedAddress: result.formatted_address,
+              streetAddress,
+              sublocality,
+              city: city || 'City',
+              state,
+              postalCode,
               addressComponents: result.address_components,
               location: result.geometry.location,
               placeId: result.place_id,
@@ -86,12 +107,35 @@ async function startServer() {
       );
       if (nomRes.ok) {
         const data = await nomRes.json();
-        return res.json({
-          formattedAddress: data.display_name,
-          addressComponents: data.address,
-          location: { lat: parseFloat(lat as string), lng: parseFloat(lng as string) },
-          provider: 'nominatim'
-        });
+        if (data && data.address) {
+          const addr = data.address;
+          const buildingNumber = addr.house_number || addr.building || '';
+          const road = addr.road || addr.pedestrian || '';
+          const sublocality = addr.suburb || addr.neighbourhood || addr.residential || addr.city_district || '';
+          const city = addr.city || addr.town || addr.village || addr.county || '';
+          const state = addr.state || '';
+          const postalCode = addr.postcode || '';
+
+          let streetAddress = [buildingNumber, road].filter(Boolean).join(' ');
+          if (!streetAddress) streetAddress = sublocality || 'Building/Street';
+
+          const formattedAddress = [streetAddress, sublocality, city, state, postalCode]
+            .filter(Boolean)
+            .filter((v, i, a) => a.indexOf(v) === i)
+            .join(', ') || data.display_name;
+
+          return res.json({
+            formattedAddress,
+            streetAddress,
+            sublocality,
+            city,
+            state,
+            postalCode,
+            addressComponents: data.address,
+            location: { lat: parseFloat(lat as string), lng: parseFloat(lng as string) },
+            provider: 'nominatim'
+          });
+        }
       }
     } catch (err) {
       console.warn('Fallback reverse geocode error:', err);
@@ -99,6 +143,8 @@ async function startServer() {
 
     return res.json({
       formattedAddress: `Location (${lat}, ${lng})`,
+      streetAddress: `Lat ${parseFloat(lat as string).toFixed(4)}`,
+      city: 'Current Pinpoint Area',
       location: { lat: parseFloat(lat as string), lng: parseFloat(lng as string) },
       provider: 'coords'
     });

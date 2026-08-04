@@ -2,6 +2,7 @@ import React, { useState, useEffect, useCallback, useRef } from 'react';
 import { APIProvider, Map, AdvancedMarker, Pin, InfoWindow, useMap, useMapsLibrary } from '@vis.gl/react-google-maps';
 import { MapPin, Target, Compass, Search, Check, AlertCircle, Loader2, Navigation, Key } from 'lucide-react';
 import { SavedAddress } from '../types';
+import { getHighAccuracyGPS } from '../lib/location';
 
 export const GOOGLE_MAPS_API_KEY =
   process.env.GOOGLE_MAPS_PLATFORM_KEY ||
@@ -82,31 +83,24 @@ export const GoogleMapsLocationPickerModal: React.FC<GoogleMapsLocationPickerPro
     }
   }, []);
 
-  // Handle live GPS detection
-  const handleDetectGPS = () => {
-    if (!('geolocation' in navigator)) {
-      alert('Geolocation is not supported by your browser.');
-      return;
-    }
+  // Handle live GPS detection with high accuracy
+  const handleDetectGPS = async () => {
     setIsLocating(true);
-    navigator.geolocation.getCurrentPosition(
-      (position) => {
-        const newPos = {
-          lat: position.coords.latitude,
-          lng: position.coords.longitude
-        };
-        setSelectedPos(newPos);
-        setAccuracyMeter(Math.round(position.coords.accuracy || 10));
-        setIsLocating(false);
-        reverseGeocodePos(newPos);
-      },
-      (error) => {
-        console.warn('GPS error:', error);
-        setIsLocating(false);
-        alert('Could not acquire high-accuracy GPS location. Please allow location permissions.');
-      },
-      { enableHighAccuracy: true, timeout: 15000 }
-    );
+    try {
+      const position = await getHighAccuracyGPS(6000);
+      const newPos = {
+        lat: position.coords.latitude,
+        lng: position.coords.longitude
+      };
+      setSelectedPos(newPos);
+      setAccuracyMeter(Math.round(position.coords.accuracy || 8));
+      setIsLocating(false);
+      reverseGeocodePos(newPos);
+    } catch (error) {
+      console.warn('GPS error:', error);
+      setIsLocating(false);
+      alert('Could not acquire high-accuracy GPS location. Please allow location permissions.');
+    }
   };
 
   // Address search submit

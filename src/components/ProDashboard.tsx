@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import {
   Power, MapPin, Phone, User, CheckCircle2, Navigation, AlertTriangle,
-  Clock, Check, X, ShieldCheck, Wrench, RefreshCw, Radio, Compass, MessageSquare, ExternalLink
+  Clock, Check, X, ShieldCheck, Wrench, RefreshCw, Radio, Compass, MessageSquare, ExternalLink, LogOut
 } from 'lucide-react';
 import { ProProfile, Booking, BookingStatus } from '../types';
 import {
@@ -197,31 +197,31 @@ export const ProDashboard: React.FC<ProDashboardProps> = ({
       
       {/* Top Navigation Bar (Light Mode) */}
       <header className="border-b border-slate-200/80 bg-white/95 backdrop-blur-md sticky top-0 z-40 shadow-xs">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between">
+        <div className="max-w-7xl mx-auto px-3 sm:px-6 py-2.5 sm:py-3 flex items-center justify-between gap-2">
           
-          <div className="flex items-center gap-3 cursor-pointer group" onClick={onNavigateHome}>
-            <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-orange-600 to-amber-500 flex items-center justify-center text-white font-black text-xl shadow-md shadow-orange-500/20 font-['Space_Grotesk',sans-serif] group-hover:scale-105 transition-transform">
+          <div className="flex items-center gap-2 sm:gap-3 cursor-pointer group" onClick={onNavigateHome}>
+            <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-tr from-orange-600 to-amber-500 flex items-center justify-center text-white font-black text-lg sm:text-xl shadow-md shadow-orange-500/20 font-['Space_Grotesk',sans-serif] group-hover:scale-105 transition-transform shrink-0">
               P
             </div>
             <div>
-              <div className="text-base font-black tracking-tight text-slate-900 flex items-center gap-2 font-['Space_Grotesk',sans-serif]">
-                Provio Pro Partner
-                <span className="text-[10px] font-black bg-orange-100 text-orange-700 border border-orange-200 px-2 py-0.5 rounded-md uppercase tracking-wide">
-                  LIVE DASHBOARD
+              <div className="text-sm sm:text-base font-black tracking-tight text-slate-900 flex items-center gap-1.5 font-['Space_Grotesk',sans-serif]">
+                <span>Pro Partner</span>
+                <span className="text-[9px] sm:text-[10px] font-black bg-orange-100 text-orange-700 border border-orange-200 px-1.5 py-0.2 sm:px-2 sm:py-0.5 rounded-md uppercase tracking-wide">
+                  LIVE
                 </span>
               </div>
-              <div className="text-[11px] text-slate-500 font-semibold flex items-center gap-1">
-                <span>Welcome back,</span>
-                <span className="text-slate-900 font-bold">{pro.name || 'Technician'}</span>
+              <div className="text-[10px] sm:text-[11px] text-slate-500 font-semibold flex items-center gap-1">
+                <span>Hi,</span>
+                <span className="text-slate-900 font-bold truncate max-w-[100px] sm:max-w-none">{pro.name || 'Technician'}</span>
               </div>
             </div>
           </div>
 
-          <div className="flex items-center gap-4">
+          <div className="flex items-center gap-2 sm:gap-4">
             
             {/* Online / Offline Toggle Switch */}
-            <div className="flex items-center gap-2.5 bg-slate-100 border border-slate-200/90 px-3 py-1.5 rounded-xl shadow-xs">
-              <span className={`text-xs font-black uppercase tracking-wider font-['Space_Grotesk',sans-serif] ${
+            <div className="flex items-center gap-1.5 sm:gap-2.5 bg-slate-100 border border-slate-200/90 px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-xl shadow-xs">
+              <span className={`text-[10px] sm:text-xs font-black uppercase tracking-wider font-['Space_Grotesk',sans-serif] ${
                 isOnline ? 'text-emerald-700' : 'text-slate-500'
               }`}>
                 {isOnline ? 'ONLINE' : 'OFFLINE'}
@@ -229,11 +229,11 @@ export const ProDashboard: React.FC<ProDashboardProps> = ({
               <button
                 type="button"
                 onClick={() => handleToggleOnline(!isOnline)}
-                className={`w-11 h-6 rounded-full transition-colors relative cursor-pointer p-0.5 ${
+                className={`w-10 sm:w-11 h-5 sm:h-6 rounded-full transition-colors relative cursor-pointer p-0.5 ${
                   isOnline ? 'bg-emerald-600' : 'bg-slate-300'
                 }`}
               >
-                <div className={`w-5 h-5 rounded-full bg-white shadow-md transition-transform ${
+                <div className={`w-4 h-4 sm:w-5 sm:h-5 rounded-full bg-white shadow-md transition-transform ${
                   isOnline ? 'translate-x-5' : 'translate-x-0'
                 }`} />
               </button>
@@ -241,9 +241,11 @@ export const ProDashboard: React.FC<ProDashboardProps> = ({
 
             <button
               onClick={onLogout}
-              className="text-xs font-bold text-slate-600 hover:text-red-600 transition-colors hidden sm:block px-3 py-1.5 rounded-lg hover:bg-slate-100 cursor-pointer"
+              className="text-[11px] sm:text-xs font-bold text-slate-600 hover:text-red-600 transition-colors border border-slate-200 sm:border-none px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-lg hover:bg-slate-100 cursor-pointer flex items-center gap-1"
+              title="Sign Out"
             >
-              Sign Out
+              <LogOut className="w-3.5 h-3.5 text-slate-500 sm:hidden" />
+              <span className="hidden sm:inline">Sign Out</span>
             </button>
           </div>
 
@@ -251,7 +253,7 @@ export const ProDashboard: React.FC<ProDashboardProps> = ({
       </header>
 
       {/* Main Container */}
-      <main className="max-w-7xl mx-auto px-4 sm:px-6 py-7 flex-1 w-full space-y-6">
+      <main className="max-w-7xl mx-auto px-3 sm:px-6 py-4 sm:py-7 flex-1 w-full space-y-4 sm:space-y-6 pb-24 sm:pb-12">
         
         {/* Location & Service Zone Banner (Light Mode) */}
         <div className="bg-white border border-slate-200/90 rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 shadow-xs">

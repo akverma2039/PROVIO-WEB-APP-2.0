@@ -1,11 +1,13 @@
 import { initializeApp, getApps, getApp } from 'firebase/app';
 import {
   getFirestore,
+  initializeFirestore,
   collection,
   doc,
   setDoc,
   getDocs,
   getDoc,
+  getDocFromServer,
   query,
   orderBy,
   onSnapshot,
@@ -18,13 +20,50 @@ import { calculateDistanceKm } from './distance';
 // Initialize Firebase App
 const app = getApps().length === 0 ? initializeApp(firebaseConfig) : getApp();
 
-// Initialize Firestore with specific database ID from firebase-applet-config.json
-export const db = getFirestore(app, firebaseConfig.firestoreDatabaseId);
+// Initialize Firestore with auto-detect long polling for web/iframe compatibility & specific database ID
+function initFirestoreInstance() {
+  try {
+    return initializeFirestore(app, {
+      experimentalAutoDetectLongPolling: true,
+    }, firebaseConfig.firestoreDatabaseId);
+  } catch (e) {
+    return getFirestore(app, firebaseConfig.firestoreDatabaseId);
+  }
+}
+
+export const db = initFirestoreInstance();
 
 const BOOKINGS_COLLECTION = 'bookings';
 const USER_PROFILES_COLLECTION = 'user_profiles';
 const TECHNICIANS_COLLECTION = 'technicians';
 const PRO_PROFILES_COLLECTION = 'pro_profiles';
+
+export enum OperationType {
+  CREATE = 'create',
+  UPDATE = 'update',
+  DELETE = 'delete',
+  LIST = 'list',
+  GET = 'get',
+  WRITE = 'write',
+}
+
+function handleFirestoreError(error: unknown, operationType: OperationType, path: string | null) {
+  const errMsg = error instanceof Error ? error.message : String(error);
+  console.warn(`[Firestore ${operationType} Error at ${path}]:`, errMsg);
+}
+
+// Connection test on initialization
+async function testFirestoreConnection() {
+  try {
+    const testDocRef = doc(db, 'system_health', 'connection');
+    await getDocFromServer(testDocRef);
+  } catch (error) {
+    if (error instanceof Error && (error.message.includes('offline') || error.message.includes('unavailable'))) {
+      console.warn('Firestore operating in offline fallback mode:', error.message);
+    }
+  }
+}
+testFirestoreConnection();
 
 /**
  * Helper to strip out undefined field values before sending to Firestore
@@ -54,7 +93,7 @@ export async function saveBookingToFirebase(booking: Booking): Promise<void> {
       updatedAt: new Date().toISOString()
     }), { merge: true });
   } catch (error) {
-    console.error('Error saving booking to Firestore:', error);
+    handleFirestoreError(error, OperationType.WRITE, `${BOOKINGS_COLLECTION}/${booking.id}`);
   }
 }
 
@@ -74,7 +113,7 @@ export async function fetchBookingsFromFirebase(): Promise<Booking[]> {
     });
     return bookingsList;
   } catch (error) {
-    console.error('Error fetching bookings from Firestore:', error);
+    handleFirestoreError(error, OperationType.LIST, BOOKINGS_COLLECTION);
     return [];
   }
 }
@@ -96,10 +135,10 @@ export function subscribeToBookingsFromFirebase(onBookingsUpdated: (bookings: Bo
       });
       onBookingsUpdated(bookingsList);
     }, (error) => {
-      console.error('Firestore real-time listener error:', error);
+      handleFirestoreError(error, OperationType.LIST, BOOKINGS_COLLECTION);
     });
   } catch (error) {
-    console.error('Error setting up Firestore listener:', error);
+    handleFirestoreError(error, OperationType.LIST, BOOKINGS_COLLECTION);
     return () => {};
   }
 }

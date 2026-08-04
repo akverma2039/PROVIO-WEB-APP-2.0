@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Home, Wrench, Clock, User, Briefcase, Grid, MapPin } from 'lucide-react';
+import { Home, Wrench, Clock, User, Briefcase, Grid, MapPin, HelpCircle } from 'lucide-react';
 import { Navbar } from './components/Navbar';
 import { HeroBanner } from './components/HeroBanner';
 import { ServiceCategories } from './components/ServiceCategories';
@@ -561,47 +561,7 @@ export default function App() {
               onBookService={(service, subTitle) => handleOpenBookingPageForService(service, subTitle)}
             />
 
-            {/* City Verification Banner */}
-            <section className="bg-slate-50 border-t border-b border-slate-200/80 py-12 px-4 sm:px-6 lg:px-8">
-              <div className="max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-8">
-                
-                <div className="bg-white p-6 rounded-2xl shadow-sm border border-slate-200/90">
-                  <div className="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-600 flex items-center justify-center font-black mb-4">
-                    ⚡
-                  </div>
-                  <h3 className="text-lg font-black text-slate-900 mb-2">
-                    {activeCity.avgArrivalMins}-Min Flash Dispatch
-                  </h3>
-                  <p className="text-xs text-slate-600 leading-relaxed font-medium mb-3">
-                    Over <strong className="text-slate-900">{activeCity.activeProsCount}+ verified professionals</strong> currently on standby in {activeCity.name}.
-                  </p>
-                  <div className="text-xs font-bold text-emerald-700 bg-emerald-50 p-2.5 rounded-xl border border-emerald-200">
-                    ✓ {activeCity.satisfiedCustomers} satisfied jobs completed in {activeCity.name}
-                  </div>
-                </div>
 
-                <div className="bg-white p-6 rounded-2xl shadow-sm border border-slate-200/90">
-                  <div className="w-10 h-10 rounded-xl bg-blue-100 text-blue-600 flex items-center justify-center font-black mb-4">
-                    🛡️
-                  </div>
-                  <h3 className="text-lg font-black text-slate-900 mb-2">
-                    {activeCity.name} Pricing & Warranty
-                  </h3>
-                  <ul className="text-xs text-slate-600 space-y-2 font-medium">
-                    <li className="flex items-center gap-2">
-                      <span className="text-emerald-500 font-bold">✓</span> Base inspection & labor from ₹199
-                    </li>
-                    <li className="flex items-center gap-2">
-                      <span className="text-emerald-500 font-bold">✓</span> 100% upfront quote before work begins
-                    </li>
-                    <li className="flex items-center gap-2">
-                      <span className="text-emerald-500 font-bold">✓</span> 30-Day Provio Service Warranty
-                    </li>
-                  </ul>
-                </div>
-
-              </div>
-            </section>
           </>
         )}
 
@@ -611,7 +571,7 @@ export default function App() {
       <Footer onNavigateToProPartner={() => navigate('/pro-partner')} />
 
       {/* Mobile App Bottom Floating Bar */}
-      <nav className="sm:hidden fixed bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-md border-t border-slate-200/90 py-2 px-3 flex items-center justify-around shadow-2xl">
+      <nav className="sm:hidden fixed bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-md border-t border-slate-200/90 py-2.5 px-4 flex items-center justify-around shadow-2xl">
         <button
           onClick={() => navigate(`/${activeCity.slug}`)}
           className={`flex flex-col items-center gap-0.5 cursor-pointer transition-colors ${
@@ -620,14 +580,6 @@ export default function App() {
         >
           <Home className="w-5 h-5" />
           <span className="text-[10px]">Home</span>
-        </button>
-
-        <button
-          onClick={() => setIsCityModalOpen(true)}
-          className="flex flex-col items-center gap-0.5 cursor-pointer text-slate-500 font-medium hover:text-orange-500 transition-colors"
-        >
-          <MapPin className="w-5 h-5 text-orange-500" />
-          <span className="text-[10px]">{activeCity.name}</span>
         </button>
 
         <button
@@ -667,11 +619,13 @@ export default function App() {
         </button>
 
         <button
-          onClick={() => navigate('/pro-partner')}
-          className="flex flex-col items-center gap-0.5 cursor-pointer text-orange-600 font-bold hover:text-orange-700 transition-colors bg-orange-50 px-2 py-1 rounded-xl"
+          onClick={() => {
+            window.open('https://wa.me/919311877312?text=Hello%20Provio%20Support%2C%20I%20need%20help', '_blank');
+          }}
+          className="flex flex-col items-center gap-0.5 cursor-pointer text-emerald-600 font-medium hover:text-emerald-700 transition-colors"
         >
-          <Briefcase className="w-4 h-4" />
-          <span className="text-[9px]">Pro Mode</span>
+          <HelpCircle className="w-5 h-5" />
+          <span className="text-[10px]">Help</span>
         </button>
       </nav>
 
